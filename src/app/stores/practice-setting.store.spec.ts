@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { PracticeMode } from '../models/practice.models';
 import { PracticeSettingStore } from './practice-setting.store';
+import { prefixStorageKey } from '../utils/store.utils';
 
 describe('PracticeSettingStore', () => {
   function create(keepStorage = false) {
@@ -44,7 +45,7 @@ describe('PracticeSettingStore', () => {
     const s = create();
     s.set('rounds', 5);
     TestBed.tick();
-    expect(JSON.parse(localStorage.getItem('practiceSetting')!)).toEqual({
+    expect(JSON.parse(localStorage.getItem(prefixStorageKey('practiceSetting'))!)).toEqual({
       mode: 'click',
       targetCount: 9,
       rounds: 5,
@@ -56,7 +57,7 @@ describe('PracticeSettingStore', () => {
 
   it('restores saved settings, filling in any that are missing with the defaults', () => {
     localStorage.setItem(
-      'practiceSetting',
+      prefixStorageKey('practiceSetting'),
       JSON.stringify({ mode: 'drag', amplitude: 500 }),
     );
     const s = create(true);
@@ -68,7 +69,7 @@ describe('PracticeSettingStore', () => {
   });
 
   it('prefers a saved value over the default', () => {
-    localStorage.setItem('practiceSetting', JSON.stringify({ rounds: 1 }));
+    localStorage.setItem(prefixStorageKey('practiceSetting'), JSON.stringify({ rounds: 1 }));
     expect(create(true).rounds()).toBe(1);
   });
 });

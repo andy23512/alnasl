@@ -4,6 +4,7 @@ import {
 } from '@angular-architects/ngrx-toolkit';
 import { patchState, signalStore, withMethods, withState } from '@ngrx/signals';
 import { PracticeMode, PracticeSettings } from '../models/practice.models';
+import { prefixStorageKey } from '../utils/store.utils';
 
 const INITIAL_PRACTICE_SETTINGS: PracticeSettings = {
   mode: PracticeMode.Click,
@@ -18,7 +19,7 @@ export const PracticeSettingStore = signalStore(
   { providedIn: 'root', protectedState: false },
   withDevtools('practiceSetting'),
   withStorageSync({
-    key: 'practiceSetting',
+    key: prefixStorageKey('practiceSetting'),
     parse(stateString: string) {
       return { ...INITIAL_PRACTICE_SETTINGS, ...JSON.parse(stateString) };
     },

@@ -8,6 +8,7 @@ import { UiLanguage } from '../../models/language-setting.models';
 import { PracticeMode, SessionSummary } from '../../models/practice.models';
 import { LanguageSettingStore } from '../../stores/language-setting.store';
 import { SettingsPageComponent } from './settings-page.component';
+import { prefixStorageKey } from '../../utils/store.utils';
 
 const SESSION: Omit<SessionSummary, 'id'> = {
   timestamp: 1,
@@ -32,7 +33,7 @@ describe('SettingsPageComponent', () => {
     translate.setTranslation('en', en);
     translate.use('en');
     localStorage.setItem(
-      'languageSetting',
+      prefixStorageKey('languageSetting'),
       JSON.stringify({ uiLanguage: 'en' }),
     );
   });
@@ -97,7 +98,7 @@ describe('SettingsPageComponent', () => {
 
     it('shows the saved language when it is not English', async () => {
       localStorage.setItem(
-        'languageSetting',
+        prefixStorageKey('languageSetting'),
         JSON.stringify({ uiLanguage: 'zh-TW' }),
       );
       const f = await create();
@@ -166,15 +167,15 @@ describe('SettingsPageComponent', () => {
     });
 
     it('keeps the settings when the history is deleted', async () => {
-      localStorage.setItem('practiceSetting', JSON.stringify({ rounds: 5 }));
+      localStorage.setItem(prefixStorageKey('practiceSetting'), JSON.stringify({ rounds: 5 }));
       const f = await create();
       button(f).click();
       await f.whenStable();
-      expect(JSON.parse(localStorage.getItem('practiceSetting')!).rounds).toBe(
+      expect(JSON.parse(localStorage.getItem(prefixStorageKey('practiceSetting'))!).rounds).toBe(
         5,
       );
       expect(
-        JSON.parse(localStorage.getItem('languageSetting')!).uiLanguage,
+        JSON.parse(localStorage.getItem(prefixStorageKey('languageSetting'))!).uiLanguage,
       ).toBe('en');
     });
   });
