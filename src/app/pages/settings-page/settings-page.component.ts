@@ -14,6 +14,7 @@ import { LanguageSettingStore } from 'src/app/stores/language-setting.store';
 const LANGUAGE_NAMES: Record<UiLanguage, string> = {
   [UiLanguage.EN]: 'English',
   [UiLanguage.ZH_TW]: '繁體中文',
+  [UiLanguage.JP]: '日本語',
 };
 
 @Component({

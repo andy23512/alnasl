@@ -1,4 +1,5 @@
 import en from '../../assets/i18n/en.json';
+import jp from '../../assets/i18n/jp.json';
 import zhTw from '../../assets/i18n/zh-TW.json';
 import { NAV_LINKS } from './nav-links';
 
@@ -38,7 +39,7 @@ describe('NAV_LINKS', () => {
     ]);
   });
 
-  it('has a title, label and tooltip, in both languages, for every link', () => {
+  it('has a title, label and tooltip, in every language, for every link', () => {
     for (const link of NAV_LINKS) {
       for (const key of [link.title, link.ariaLabel, link.tooltipMessage]) {
         expect(typeof lookup(en, key))
@@ -46,6 +47,9 @@ describe('NAV_LINKS', () => {
           .toBe('string');
         expect(typeof lookup(zhTw, key))
           .withContext(`zh-TW ${key}`)
+          .toBe('string');
+        expect(typeof lookup(jp, key))
+          .withContext(`jp ${key}`)
           .toBe('string');
       }
     }

@@ -24,6 +24,9 @@ function getInitialLanguageSetting(): LanguageSetting {
   let uiLanguage: UiLanguage = UiLanguage.EN;
   if (SUPPORTED_LANGUAGES.includes(detectedLanguage)) {
     uiLanguage = detectedLanguage;
+  } else if (detectedLanguage?.toLowerCase().split('-')[0] === 'ja') {
+    // Browsers report Japanese as "ja" / "ja-JP", but the UI code is "jp".
+    uiLanguage = UiLanguage.JP;
   }
   return {
     uiLanguage,

@@ -31,6 +31,12 @@ describe('LanguageSettingStore', () => {
     it('follows the browser language when it is supported', () => {
       expect(create('zh-TW').uiLanguage()).toBe(UiLanguage.ZH_TW);
       expect(create('en').uiLanguage()).toBe(UiLanguage.EN);
+      expect(create('jp').uiLanguage()).toBe(UiLanguage.JP);
+    });
+
+    it('maps the browser Japanese codes (ja, ja-JP) to jp', () => {
+      expect(create('ja').uiLanguage()).toBe(UiLanguage.JP);
+      expect(create('ja-JP').uiLanguage()).toBe(UiLanguage.JP);
     });
 
     it('uses English when the browser language is not supported', () => {

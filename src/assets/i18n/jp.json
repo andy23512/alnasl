@@ -1,0 +1,169 @@
+{
+  "general": {
+    "throughput-unit": "bit/s",
+    "movement-time-unit": "ms"
+  },
+  "nav": {
+    "brand": "Alnasl",
+    "menu-toggle": {
+      "aria-label": "ナビゲーションメニューを切り替え"
+    },
+    "page": {
+      "home": {
+        "title": "ホーム",
+        "tooltip": "ホームページへ移動",
+        "aria-label": "ホームページへのリンク"
+      },
+      "practice": {
+        "title": "練習",
+        "tooltip": "練習ページへ移動",
+        "aria-label": "練習ページへのリンク"
+      },
+      "statistics": {
+        "title": "統計",
+        "tooltip": "統計ページへ移動",
+        "aria-label": "統計ページへのリンク"
+      },
+      "settings": {
+        "title": "設定",
+        "tooltip": "設定ページへ移動",
+        "aria-label": "設定ページへのリンク"
+      },
+      "information": {
+        "title": "情報",
+        "tooltip": "情報ページへ移動",
+        "aria-label": "情報ページへのリンク"
+      }
+    }
+  },
+  "home-page": {
+    "website-name": "Alnasl",
+    "summary": "CharaChorder 3D 入力デバイスの内蔵マウス向けの非公式練習ツールです。カーソルを素早く目標に近づけ、ぴたりと止める練習ができます。",
+    "speed-mechanic": {
+      "title": "CharaChorder マウスの速度の仕組み",
+      "fast": "2 つの 4 方向ジョイスティックを同じ方向に同時に倒すと Fast 速度になります。長い距離を素早く移動するときに使います。",
+      "slow": "ジョイスティックを片方だけ倒すと Slow 速度になります。正確な位置への微調整に使います。",
+      "goal": "このツールでは、この 2 つの切り替えを練習します。Fast で素早く大まかに近づき、Slow で正確に着地します。"
+    },
+    "start-practice": "練習を開始",
+    "official-docs": "公式マウスドキュメント",
+    "source-code": "ソースコード",
+    "remark": "Alnasl（発音：/ælˈnæsl/）は、いて座の弓の先にある矢じりの星で、矢が狙う位置を示しています。"
+  },
+  "target-arena": {
+    "idle-hint": {
+      "move": "ターゲットが表示されます。ポインターをターゲットに重ね、いっぱいに満たされるまで静止してください。クリックは不要です。",
+      "click": "ターゲットが表示されます。ポインターをターゲットに重ね、できるだけ素早く正確にクリックしてください。",
+      "drag": "破線の円が取得位置です。円の中でボタンを押し、実線のターゲットまでドラッグしてから離してください。"
+    },
+    "start-button": "開始",
+    "finished-message": "セッションが完了しました。",
+    "practice-again-button": "もう一度練習"
+  },
+  "practice-page": {
+    "title": "練習",
+    "panel-header": {
+      "setting": "設定"
+    },
+    "hud": {
+      "trial": "試行",
+      "errors": "エラー"
+    },
+    "result": {
+      "trials": "試行回数",
+      "error-rate": "エラー率",
+      "movement-time": "平均移動時間",
+      "throughput": "スループット"
+    }
+  },
+  "practice-setting": {
+    "mode": {
+      "title": "練習モード",
+      "move": "移動",
+      "click": "クリック",
+      "drag": "ドラッグ",
+      "description": {
+        "move": "純粋なカーソル移動：ターゲットに到達し、クリックせずにその上で静止します。",
+        "click": "移動してクリック：標準的なポイント＆クリックのタスクです。",
+        "drag": "取得位置を押してターゲットまでドラッグし、そこで離します。"
+      }
+    },
+    "target-count": {
+      "title": "ターゲット数"
+    },
+    "rounds": {
+      "title": "ラウンド数"
+    },
+    "target-width": {
+      "title": "ターゲットの大きさ"
+    },
+    "amplitude": {
+      "title": "距離"
+    },
+    "dwell-time": {
+      "title": "静止時間"
+    }
+  },
+  "settings-page": {
+    "title": "設定",
+    "panel-header": {
+      "practice-defaults": "練習の初期設定",
+      "ui-language": "UI 言語",
+      "data-deletion": "データの削除"
+    },
+    "button": {
+      "delete-practice-history": "すべての練習履歴を削除"
+    }
+  },
+  "statistics-page": {
+    "metric": "指標",
+    "metric-name": {
+      "throughput": "スループット",
+      "movement-time": "移動時間",
+      "error-rate": "エラー率"
+    },
+    "no-data-message": "まだ練習の記録がありません。練習ページでセッションを完了すると、ここに上達の推移が表示されます。"
+  },
+  "information-page": {
+    "description": "このウェブサイト Alnasl は、CharaChorder One、CharaChorder Two、CCU を含む CharaChorder 3D 入力デバイスの内蔵マウス向けに作られた、非公式のマウス練習ツールです。",
+    "page-introductions-title": "各ページの紹介",
+    "practice-page": {
+      "title": "練習ページ",
+      "description": [
+        "練習ページでは、マウスのシナリオ（移動・クリック・ドラッグ）と難易度（ターゲット数・大きさ・距離）を選び、円環状に並んだターゲットを順に練習します。すべての移動方向をまんべんなく練習できます。",
+        "セッションが終わると、エラー率、平均移動時間、スループット（速度と正確さを合わせたフィッツの法則の指標）が表示されます。"
+      ]
+    },
+    "statistics-page": {
+      "title": "統計ページ",
+      "description": "統計ページでは、記録された練習セッションをモード別に時系列のグラフで確認でき、スループットが向上しているかを追跡できます。"
+    },
+    "settings-page": {
+      "title": "設定ページ",
+      "description": "設定ページでは、初期の練習モードと難易度の変更、UI 言語の切り替え、保存された練習履歴の削除ができます。"
+    },
+    "methodology": {
+      "title": "スループットの計算方法",
+      "description": {
+        "0": "各試行の難易度指標（ID）は、フィッツの法則の Shannon 式で計算します。A は移動した距離、W はターゲットの大きさです。",
+        "1": "スループット（TP）は、平均の難易度指標を平均移動時間で割ったものです。速度と正確さを合わせた 1 つの bit/s スコアになり、数値が高いほど、正確さを犠牲にせず素早く動けたことを示します。"
+      }
+    },
+    "disclaimers": {
+      "title": "免責事項",
+      "description": {
+        "0": {
+          "0": "このサイトは CharaChorder と提携・関連しておらず、CharaChorder による承認・認可・公式な関係もありません。CharaChorder の公式ウェブサイトは次のとおりです：",
+          "2": "。"
+        },
+        "1": {
+          "0": "このツールでの練習統計と設定は、お使いのブラウザの ",
+          "1": "IndexedDB",
+          "2": " と ",
+          "3": "localStorage",
+          "4": " にローカルで保存されます。このツールを通じて他の場所へ送信されることはありません。"
+        }
+      }
+    }
+  }
+}

@@ -85,14 +85,14 @@ describe('SettingsPageComponent', () => {
     // the first toggle group on the page is the form's practice mode, so skip its three buttons
     const languageToggles = (f: F) => toggles(f).slice(3);
 
-    it('offers English and 繁體中文, with the current language chosen', async () => {
+    it('offers English, 繁體中文 and 日本語, with the current language chosen', async () => {
       const f = await create();
       expect(
         languageToggles(f).map((t) => t.nativeElement.textContent.trim()),
-      ).toEqual(['English', '繁體中文']);
+      ).toEqual(['English', '繁體中文', '日本語']);
       expect(
         languageToggles(f).map((t) => t.componentInstance.checked),
-      ).toEqual([true, false]);
+      ).toEqual([true, false, false]);
     });
 
     it('shows the saved language when it is not English', async () => {
@@ -103,7 +103,7 @@ describe('SettingsPageComponent', () => {
       const f = await create();
       expect(
         languageToggles(f).map((t) => t.componentInstance.checked),
-      ).toEqual([false, true]);
+      ).toEqual([false, true, false]);
     });
 
     it('changes the language when a button is pressed', async () => {
@@ -130,6 +130,7 @@ describe('SettingsPageComponent', () => {
       expect(f.componentInstance.supportedLanguages).toEqual([
         { id: UiLanguage.EN, name: 'English' },
         { id: UiLanguage.ZH_TW, name: '繁體中文' },
+        { id: UiLanguage.JP, name: '日本語' },
       ]);
     });
   });
