@@ -131,7 +131,7 @@ describe('SettingsPageComponent', () => {
       expect(f.componentInstance.supportedLanguages).toEqual([
         { id: UiLanguage.EN, name: 'English' },
         { id: UiLanguage.ZH_TW, name: '繁體中文' },
-        { id: UiLanguage.JP, name: '日本語' },
+        { id: UiLanguage.JA, name: '日本語' },
       ]);
     });
   });

@@ -1,5 +1,5 @@
 import en from '../../assets/i18n/en.json';
-import jp from '../../assets/i18n/jp.json';
+import ja from '../../assets/i18n/ja.json';
 import zhTw from '../../assets/i18n/zh-TW.json';
 import { NAV_LINKS } from './nav-links';
 
@@ -48,8 +48,8 @@ describe('NAV_LINKS', () => {
         expect(typeof lookup(zhTw, key))
           .withContext(`zh-TW ${key}`)
           .toBe('string');
-        expect(typeof lookup(jp, key))
-          .withContext(`jp ${key}`)
+        expect(typeof lookup(ja, key))
+          .withContext(`ja ${key}`)
           .toBe('string');
       }
     }

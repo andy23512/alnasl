@@ -26,8 +26,8 @@ function getInitialLanguageSetting(): LanguageSetting {
   if (SUPPORTED_LANGUAGES.includes(detectedLanguage)) {
     uiLanguage = detectedLanguage;
   } else if (detectedLanguage?.toLowerCase().split('-')[0] === 'ja') {
-    // Browsers report Japanese as "ja" / "ja-JP", but the UI code is "jp".
-    uiLanguage = UiLanguage.JP;
+    // Browsers also report Japanese as "ja-JP".
+    uiLanguage = UiLanguage.JA;
   }
   return {
     uiLanguage,
@@ -40,7 +40,12 @@ export const LanguageSettingStore = signalStore(
   withStorageSync({
     key: prefixStorageKey('languageSetting'),
     parse(stateString: string) {
-      return { ...getInitialLanguageSetting(), ...JSON.parse(stateString) };
+      const saved = JSON.parse(stateString);
+      // Japanese used to be saved as "jp".
+      if (saved?.uiLanguage === 'jp') {
+        saved.uiLanguage = UiLanguage.JA;
+      }
+      return { ...getInitialLanguageSetting(), ...saved };
     },
   }),
   withState(() => getInitialLanguageSetting()),
