@@ -44,3 +44,5 @@ Thumbs.db
 .nx/cache
 .nx/workspace-data
 .nx
+.yarn/install-state.gz
+CLAUDE.md
