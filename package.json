@@ -60,6 +60,8 @@
   },
   "resolutions": {
     "qs": "^6.17.1",
+    "vite": "7.3.8",
+    "sockjs/websocket-driver": "^0.8.0",
     "uuid": "^11.1.1",
     "nx/axios": "^1.21.1",
     "nx/follow-redirects": "^1.16.3",
